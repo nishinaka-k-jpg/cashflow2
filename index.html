@@ -90,23 +90,23 @@ tr:last-child td{border-bottom:none;}
         <div><label>会社名</label><input type="text" id="company" value="株式会社○○"></div>
         <div><label>対象期間</label><input type="text" id="period" value="2024年4月〜2025年3月"></div>
       </div>
-      <div><label>月商（分析用・任意）</label><input type="text" id="monthly_revenue" placeholder="例：10,000,000" oninput="formatInput(this)" onchange="calc()"></div>
+      <div><label>月商（分析用・任意）</label><input type="text" id="monthly_revenue" placeholder="例：10,000,000" onblur="onBlurInput(this)"></div>
     </div>
 
     <div class="section">
       <div class="sec-head h-blue">Ⅰ．営業活動によるキャッシュフロー</div>
       <table><tbody>
-        <tr><td>税引前当期純利益</td><td><input type="text" class="r" id="net_income" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>減価償却費</td><td><input type="text" class="r" id="depreciation" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>法人税等の支払額</td><td><input type="text" class="r" id="tax_paid" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>その他（営業）</td><td><input type="text" class="r" id="other_op" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
+        <tr><td style="width:60%">税引前当期純利益</td><td><input type="text" class="r" id="net_income" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>減価償却費</td><td><input type="text" class="r" id="depreciation" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>法人税等の支払額</td><td><input type="text" class="r" id="tax_paid" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>その他（営業）</td><td><input type="text" class="r" id="other_op" placeholder="0" onblur="onBlurInput(this)"></td></tr>
         <tr><td colspan="2" style="padding:0;">
           <div class="diff-block">
             <div class="diff-title">売掛金 <span class="diff-hint">（増加はマイナス）</span></div>
             <div class="grid3">
-              <div><label>前期残高</label><input type="text" id="ar_prev" placeholder="0" oninput="formatInput(this)" onchange="calc()"></div>
-              <div><label>今期残高</label><input type="text" id="ar_curr" placeholder="0" oninput="formatInput(this)" onchange="calc()"></div>
-              <div><label>増減額（自動）</label><div class="auto-box" id="ar_diff">0 円</div></div>
+              <div><label>前期残高</label><input type="text" id="ar_prev" placeholder="0" onblur="onBlurInput(this)"></div>
+              <div><label>今期残高</label><input type="text" id="ar_curr" placeholder="0" onblur="onBlurInput(this)"></div>
+              <div><label>増減額（自動）</label><div class="auto-box zero" id="ar_diff">0 円</div></div>
             </div>
           </div>
         </td></tr>
@@ -114,9 +114,9 @@ tr:last-child td{border-bottom:none;}
           <div class="diff-block">
             <div class="diff-title">棚卸資産 <span class="diff-hint">（増加はマイナス）</span></div>
             <div class="grid3">
-              <div><label>前期残高</label><input type="text" id="inv_prev" placeholder="0" oninput="formatInput(this)" onchange="calc()"></div>
-              <div><label>今期残高</label><input type="text" id="inv_curr" placeholder="0" oninput="formatInput(this)" onchange="calc()"></div>
-              <div><label>増減額（自動）</label><div class="auto-box" id="inv_diff">0 円</div></div>
+              <div><label>前期残高</label><input type="text" id="inv_prev" placeholder="0" onblur="onBlurInput(this)"></div>
+              <div><label>今期残高</label><input type="text" id="inv_curr" placeholder="0" onblur="onBlurInput(this)"></div>
+              <div><label>増減額（自動）</label><div class="auto-box zero" id="inv_diff">0 円</div></div>
             </div>
           </div>
         </td></tr>
@@ -124,45 +124,45 @@ tr:last-child td{border-bottom:none;}
           <div class="diff-block">
             <div class="diff-title">買掛金 <span class="diff-hint">（増加はプラス）</span></div>
             <div class="grid3">
-              <div><label>前期残高</label><input type="text" id="ap_prev" placeholder="0" oninput="formatInput(this)" onchange="calc()"></div>
-              <div><label>今期残高</label><input type="text" id="ap_curr" placeholder="0" oninput="formatInput(this)" onchange="calc()"></div>
-              <div><label>増減額（自動）</label><div class="auto-box" id="ap_diff">0 円</div></div>
+              <div><label>前期残高</label><input type="text" id="ap_prev" placeholder="0" onblur="onBlurInput(this)"></div>
+              <div><label>今期残高</label><input type="text" id="ap_curr" placeholder="0" onblur="onBlurInput(this)"></div>
+              <div><label>増減額（自動）</label><div class="auto-box zero" id="ap_diff">0 円</div></div>
             </div>
           </div>
         </td></tr>
-        <tr class="sub-blue"><td>小計</td><td class="r" id="op_total">0 円</td></tr>
+        <tr class="sub-blue"><td>小計</td><td class="r zero" id="op_total">0 円</td></tr>
       </tbody></table>
     </div>
 
     <div class="section">
       <div class="sec-head h-green">Ⅱ．投資活動によるキャッシュフロー</div>
       <table><tbody>
-        <tr><td>有形固定資産の取得（マイナス入力）</td><td><input type="text" class="r" id="capex" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>有形固定資産の売却</td><td><input type="text" class="r" id="asset_sale" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>投資有価証券の取得（マイナス入力）</td><td><input type="text" class="r" id="inv_buy" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>投資有価証券の売却</td><td><input type="text" class="r" id="inv_sell" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>その他（投資）</td><td><input type="text" class="r" id="other_inv" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr class="sub-green"><td>小計</td><td class="r" id="inv_total">0 円</td></tr>
+        <tr><td style="width:60%">有形固定資産の取得（マイナス入力）</td><td><input type="text" class="r" id="capex" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>有形固定資産の売却</td><td><input type="text" class="r" id="asset_sale" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>投資有価証券の取得（マイナス入力）</td><td><input type="text" class="r" id="inv_buy" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>投資有価証券の売却</td><td><input type="text" class="r" id="inv_sell" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>その他（投資）</td><td><input type="text" class="r" id="other_inv" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr class="sub-green"><td>小計</td><td class="r zero" id="inv_total">0 円</td></tr>
       </tbody></table>
     </div>
 
     <div class="section">
       <div class="sec-head h-purple">Ⅲ．財務活動によるキャッシュフロー</div>
       <table><tbody>
-        <tr><td>配当金の支払額（マイナス入力）</td><td><input type="text" class="r" id="dividend" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>自社株取得（マイナス入力）</td><td><input type="text" class="r" id="treasury" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>リース債務の返済（マイナス入力）</td><td><input type="text" class="r" id="lease" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr><td>その他（財務）</td><td><input type="text" class="r" id="other_fin" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr class="sub-purple"><td>小計</td><td class="r" id="fin_total">0 円</td></tr>
+        <tr><td style="width:60%">配当金の支払額（マイナス入力）</td><td><input type="text" class="r" id="dividend" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>自社株取得（マイナス入力）</td><td><input type="text" class="r" id="treasury" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>リース債務の返済（マイナス入力）</td><td><input type="text" class="r" id="lease" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr><td>その他（財務）</td><td><input type="text" class="r" id="other_fin" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr class="sub-purple"><td>小計</td><td class="r zero" id="fin_total">0 円</td></tr>
       </tbody></table>
     </div>
 
     <div class="section">
       <div class="sec-head h-gray">Ⅳ．現金・預金残高</div>
       <table><tbody>
-        <tr><td>期首現金・預金残高</td><td><input type="text" class="r" id="cash_start" placeholder="0" oninput="formatInput(this)" onchange="calc()"></td></tr>
-        <tr class="hl"><td>キャッシュフロー増減額合計</td><td class="r" id="net_change">0 円</td></tr>
-        <tr class="fin"><td>期末現金・預金残高</td><td class="r" id="cash_end">0 円</td></tr>
+        <tr><td style="width:60%">期首現金・預金残高</td><td><input type="text" class="r" id="cash_start" placeholder="0" onblur="onBlurInput(this)"></td></tr>
+        <tr class="hl"><td>キャッシュフロー増減額合計</td><td class="r zero" id="net_change">0 円</td></tr>
+        <tr class="fin"><td>期末現金・預金残高</td><td class="r zero" id="cash_end">0 円</td></tr>
       </tbody></table>
     </div>
 
@@ -224,9 +224,9 @@ tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-function switchTab(name) {
+function switchTab(name){
   document.querySelectorAll('.tab').forEach((t,i)=>{
-    t.classList.toggle('active', ['input','analysis','scoring'][i]===name);
+    t.classList.toggle('active',['input','analysis','scoring'][i]===name);
   });
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('panel-'+name).classList.add('active');
@@ -237,58 +237,56 @@ function parseNum(s){ const n=parseFloat(String(s||'').replace(/,/g,'')); return
 function fmt(v){ return Number(v).toLocaleString('ja-JP'); }
 function cc(v){ return v>0?'pos':v<0?'neg':'zero'; }
 
-function formatInput(el){
+// フォーカスが外れたときだけカンマを付けて計算
+function onBlurInput(el){
   const raw=el.value.replace(/,/g,'');
-  if(raw===''||raw==='-'){return;}
-  if(/^-?\d*$/.test(raw)){
+  if(raw!==''&&raw!=='-'&&/^-?\d*$/.test(raw)){
     const n=parseInt(raw,10);
     if(!isNaN(n)) el.value=n.toLocaleString('ja-JP');
   }
+  calc();
 }
 
 function getVal(id){ return parseNum(document.getElementById(id).value); }
 
 function calc(){
   const ni=getVal('net_income'), dep=getVal('depreciation'), tax=getVal('tax_paid'), otOp=getVal('other_op');
-  const arPrev=getVal('ar_prev'), arCurr=getVal('ar_curr');
-  const invPrev=getVal('inv_prev'), invCurr=getVal('inv_curr');
-  const apPrev=getVal('ap_prev'), apCurr=getVal('ap_curr');
-  const arDiff=(arCurr-arPrev)*-1;
-  const invDiff=(invCurr-invPrev)*-1;
-  const apDiff=(apCurr-apPrev)*1;
+  const arDiff=(getVal('ar_curr')-getVal('ar_prev'))*-1;
+  const invDiff=(getVal('inv_curr')-getVal('inv_prev'))*-1;
+  const apDiff=(getVal('ap_curr')-getVal('ap_prev'))*1;
 
-  setDiffBox('ar_diff', arDiff);
-  setDiffBox('inv_diff', invDiff);
-  setDiffBox('ap_diff', apDiff);
+  setDiffBox('ar_diff',arDiff);
+  setDiffBox('inv_diff',invDiff);
+  setDiffBox('ap_diff',apDiff);
 
-  const opTotal = ni + dep - tax + otOp + arDiff + invDiff + apDiff;
-  const invTotal = getVal('capex')+getVal('asset_sale')+getVal('inv_buy')+getVal('inv_sell')+getVal('other_inv');
-  const finTotal = getVal('dividend')+getVal('treasury')+getVal('lease')+getVal('other_fin');
-  const cashStart = getVal('cash_start');
-  const netChange = opTotal+invTotal+finTotal;
-  const cashEnd = cashStart+netChange;
+  const opTotal=ni+dep-tax+otOp+arDiff+invDiff+apDiff;
+  const invTotal=getVal('capex')+getVal('asset_sale')+getVal('inv_buy')+getVal('inv_sell')+getVal('other_inv');
+  const finTotal=getVal('dividend')+getVal('treasury')+getVal('lease')+getVal('other_fin');
+  const cashStart=getVal('cash_start');
+  const netChange=opTotal+invTotal+finTotal;
+  const cashEnd=cashStart+netChange;
 
-  setTotal('op_total', opTotal);
-  setTotal('inv_total', invTotal);
-  setTotal('fin_total', finTotal);
-  setTotal('net_change', netChange);
-  setTotal('cash_end', cashEnd);
+  setTotal('op_total',opTotal);
+  setTotal('inv_total',invTotal);
+  setTotal('fin_total',finTotal);
+  setTotal('net_change',netChange);
+  setTotal('cash_end',cashEnd);
 }
 
-function setDiffBox(id, v){
+function setDiffBox(id,v){
   const el=document.getElementById(id);
   el.textContent=fmt(v)+' 円';
   el.className='auto-box '+cc(v);
 }
 
-function setTotal(id, v){
+function setTotal(id,v){
   const el=document.getElementById(id);
   el.textContent=fmt(v)+' 円';
   el.className='r '+cc(v);
 }
 
 function getCalcData(){
-  const ni=getVal('net_income'), dep=getVal('depreciation'), tax=getVal('tax_paid'), otOp=getVal('other_op');
+  const ni=getVal('net_income'),dep=getVal('depreciation'),tax=getVal('tax_paid'),otOp=getVal('other_op');
   const arDiff=(getVal('ar_curr')-getVal('ar_prev'))*-1;
   const invDiff=(getVal('inv_curr')-getVal('inv_prev'))*-1;
   const apDiff=(getVal('ap_curr')-getVal('ap_prev'))*1;
@@ -321,8 +319,8 @@ function analyze(){
   if(mr>0){
     const m=cashEnd/mr;
     if(m>=3&&m<=6) comments.push({l:'good',t:'現金残高：適正水準',b:`期末現金残高は月商の約${m.toFixed(1)}ヶ月分（${fmt(cashEnd)}円）で、推奨水準（3〜6ヶ月）内です。`});
-    else if(m<3)   comments.push({l:'bad',t:'現金残高：不足気味',b:`期末現金残高は月商の約${m.toFixed(1)}ヶ月分です。最低3ヶ月分の確保を推奨します。`});
-    else           comments.push({l:'info',t:'現金残高：余剰あり',b:`期末現金残高は月商の約${m.toFixed(1)}ヶ月分と潤沢です。追加投資や株主還元の検討余地があります。`});
+    else if(m<3) comments.push({l:'bad',t:'現金残高：不足気味',b:`期末現金残高は月商の約${m.toFixed(1)}ヶ月分です。最低3ヶ月分の確保を推奨します。`});
+    else comments.push({l:'info',t:'現金残高：余剰あり',b:`期末現金残高は月商の約${m.toFixed(1)}ヶ月分と潤沢です。追加投資や株主還元の検討余地があります。`});
   }
   const gc=[opTotal>0,fcf>0,cashEnd>0].filter(Boolean).length;
   if(gc===3) comments.push({l:'good',t:'総合判定：優良',b:'営業CF・FCF・現金残高の全てが健全な水準です。成長投資のタイミングを検討できる局面です。'});
@@ -343,19 +341,12 @@ function renderAnalysis(){
   const {opTotal,invTotal,cashEnd,fcf}=getCalcData();
   const {comments,score,breakdown}=analyze();
   const sc=score>=80?'#1d4ed8':score>=50?'#d97706':'#dc2626';
-
   document.getElementById('score-num').innerHTML=`<span style="color:${sc}">${score}</span><span class="score-sub">/100</span>`;
   const barEl=document.getElementById('score-bar');
   barEl.innerHTML='';
   const bc=score>=80?'#3b82f6':score>=50?'#f59e0b':'#ef4444';
-  for(let i=0;i<20;i++){
-    const d=document.createElement('div');
-    d.className='bar-seg';
-    d.style.background=i<Math.round(score/5)?bc:'#e5e7eb';
-    barEl.appendChild(d);
-  }
+  for(let i=0;i<20;i++){const d=document.createElement('div');d.className='bar-seg';d.style.background=i<Math.round(score/5)?bc:'#e5e7eb';barEl.appendChild(d);}
   document.getElementById('score-label').innerHTML=`<span style="color:${sc}">${score>=80?'優良：健全な財務状態です':score>=50?'普通：一部に改善余地があります':'要改善：早急な対策が必要です'}</span>`;
-
   const brEl=document.getElementById('breakdown-rows');
   brEl.innerHTML='';
   breakdown.forEach(({label,got,max})=>{
@@ -364,22 +355,18 @@ function renderAnalysis(){
     const tc=pct===100?'#1d4ed8':pct>=50?'#b45309':'#b91c1c';
     brEl.innerHTML+=`<div class="bd-row"><div class="bd-label">${label}</div><div class="bd-bar-wrap"><div class="bd-bar" style="width:${pct}%;background:${brc}"></div></div><div class="bd-score" style="color:${tc}">${got} / ${max}点</div></div>`;
   });
-
   document.getElementById('summary3').innerHTML=
     `<div class="s3card"><div class="s3label">営業CF</div><div class="s3val ${cc(opTotal)}">${fmt(opTotal)} 円</div></div>`+
     `<div class="s3card"><div class="s3label">フリーCF</div><div class="s3val ${cc(fcf)}">${fmt(fcf)} 円</div></div>`+
     `<div class="s3card"><div class="s3label">期末現金残高</div><div class="s3val ${cc(cashEnd)}">${fmt(cashEnd)} 円</div></div>`;
-
   const cEl=document.getElementById('comments');
   cEl.innerHTML='';
   const icons={good:'✅',warn:'⚠️',bad:'🔴',info:'💡'};
-  comments.forEach(c=>{
-    cEl.innerHTML+=`<div class="comment c-${c.l}"><div class="ct ct-${c.l}">${icons[c.l]} ${c.t}</div><div>${c.b}</div></div>`;
-  });
+  comments.forEach(c=>{cEl.innerHTML+=`<div class="comment c-${c.l}"><div class="ct ct-${c.l}">${icons[c.l]} ${c.t}</div><div>${c.b}</div></div>`;});
 }
 
 function buildPDFBody(){
-  const {opTotal,invTotal,finTotal,netChange,cashEnd,fcf}=getCalcData();
+  const {opTotal,invTotal,finTotal,netChange,cashEnd}=getCalcData();
   const {comments,score}=analyze();
   const company=document.getElementById('company').value;
   const period=document.getElementById('period').value;
@@ -389,32 +376,15 @@ function buildPDFBody(){
   const lB={good:'#86efac',warn:'#fde047',bad:'#fca5a5',info:'#93c5fd'};
   const td=(t,s='')=>`<td style="padding:5px 10px;border-bottom:1px solid #e5e7eb;${s}">${t}</td>`;
   const cv=(v)=>`color:${v>0?'#1d4ed8':v<0?'#dc2626':'inherit'};`;
-
-  const opFields=[
-    ['税引前当期純利益', getVal('net_income'), 1],
-    ['減価償却費', getVal('depreciation'), 1],
-    ['法人税等の支払額', getVal('tax_paid'), -1],
-    ['その他（営業）', getVal('other_op'), 1],
-    ['売掛金の増減額', (getVal('ar_curr')-getVal('ar_prev'))*-1, 1],
-    ['棚卸資産の増減額', (getVal('inv_curr')-getVal('inv_prev'))*-1, 1],
-    ['買掛金の増減額', (getVal('ap_curr')-getVal('ap_prev'))*1, 1],
-  ];
-  const invFields=[
-    ['有形固定資産の取得',getVal('capex'),1],['有形固定資産の売却',getVal('asset_sale'),1],
-    ['投資有価証券の取得',getVal('inv_buy'),1],['投資有価証券の売却',getVal('inv_sell'),1],['その他（投資）',getVal('other_inv'),1]
-  ];
-  const finFields=[
-    ['配当金の支払額',getVal('dividend'),1],['自社株取得',getVal('treasury'),1],
-    ['リース債務の返済',getVal('lease'),1],['その他（財務）',getVal('other_fin'),1]
-  ];
-
+  const opFields=[['税引前当期純利益',getVal('net_income'),1],['減価償却費',getVal('depreciation'),1],['法人税等の支払額',getVal('tax_paid'),-1],['その他（営業）',getVal('other_op'),1],['売掛金の増減額',(getVal('ar_curr')-getVal('ar_prev'))*-1,1],['棚卸資産の増減額',(getVal('inv_curr')-getVal('inv_prev'))*-1,1],['買掛金の増減額',getVal('ap_curr')-getVal('ap_prev'),1]];
+  const invFields=[['有形固定資産の取得',getVal('capex'),1],['有形固定資産の売却',getVal('asset_sale'),1],['投資有価証券の取得',getVal('inv_buy'),1],['投資有価証券の売却',getVal('inv_sell'),1],['その他（投資）',getVal('other_inv'),1]];
+  const finFields=[['配当金の支払額',getVal('dividend'),1],['自社株取得',getVal('treasury'),1],['リース債務の返済',getVal('lease'),1],['その他（財務）',getVal('other_fin'),1]];
   const buildTable=(color,bg,label,fields,total)=>{
     let r=`<table style="width:100%;border-collapse:collapse;margin-bottom:14px;"><thead><tr><th colspan="2" style="background:${color};color:#fff;padding:6px 10px;text-align:left;font-size:11px;">${label}</th></tr></thead><tbody>`;
     fields.forEach(([l,v,s])=>{const val=v*s;r+=`<tr>${td(l)}${td(val!==0?fmt(val)+' 円':'―','text-align:right;'+cv(val))}</tr>`;});
     r+=`<tr style="background:${bg};font-weight:bold;">${td('小計')}${td(fmt(total)+' 円','text-align:right;'+cv(total))}</tr>`;
     return r+'</tbody></table>';
   };
-
   let body=`<h1 style="text-align:center;font-size:16px;margin-bottom:4px;">キャッシュフロー計算書</h1>`;
   body+=`<p style="text-align:center;color:#6b7280;margin-bottom:20px;font-size:11px;">${company}　対象期間：${period}</p>`;
   body+=buildTable(sC[0],sB[0],'Ⅰ．営業活動によるキャッシュフロー',opFields,opTotal);
@@ -424,10 +394,7 @@ function buildPDFBody(){
   body+=`<tr>${td('期首現金・預金残高')}${td(fmt(getVal('cash_start'))+' 円','text-align:right;')}</tr>`;
   body+=`<tr style="background:#fefce8;font-weight:bold;">${td('キャッシュフロー増減額合計')}${td(fmt(netChange)+' 円','text-align:right;'+cv(netChange))}</tr>`;
   body+=`<tr style="background:#f3f4f6;font-weight:bold;">${td('期末現金・預金残高')}${td(fmt(cashEnd)+' 円','text-align:right;'+cv(cashEnd))}</tr></tbody></table>`;
-  body+=`<div style="text-align:center;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:20px;">
-    <div style="font-size:11px;color:#6b7280;">総合スコア</div>
-    <div style="font-size:40px;font-weight:bold;color:${sc};">${score}<span style="font-size:18px;color:#9ca3af;">/100</span></div>
-    <div style="font-weight:bold;color:${sc};">${score>=80?'優良：健全な財務状態です':score>=50?'普通：一部に改善余地があります':'要改善：早急な対策が必要です'}</div></div>`;
+  body+=`<div style="text-align:center;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:20px;"><div style="font-size:11px;color:#6b7280;">総合スコア</div><div style="font-size:40px;font-weight:bold;color:${sc};">${score}<span style="font-size:18px;color:#9ca3af;">/100</span></div><div style="font-weight:bold;color:${sc};">${score>=80?'優良：健全な財務状態です':score>=50?'普通：一部に改善余地があります':'要改善：早急な対策が必要です'}</div></div>`;
   body+=`<p style="font-size:13px;font-weight:bold;margin:16px 0 8px;">■ 経営分析コメント</p>`;
   comments.forEach(c=>{body+=`<div style="border-radius:6px;padding:10px 14px;margin-bottom:10px;border:1px solid ${lB[c.l]};background:${lC[c.l]};"><div style="font-weight:bold;margin-bottom:3px;">${c.t}</div><div style="font-size:12px;">${c.b}</div></div>`;});
   return body;
@@ -444,9 +411,7 @@ function exportPDF(){
   document.body.appendChild(f);
   const doc=f.contentDocument||f.contentWindow.document;
   doc.open();
-  doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    body{font-family:"Hiragino Kaku Gothic Pro",Meiryo,sans-serif;font-size:12px;color:#1f2937;padding:24px;margin:0;}
-    @media print{@page{margin:15mm;size:A4;}}</style></head><body>${body}</body></html>`);
+  doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:"Hiragino Kaku Gothic Pro",Meiryo,sans-serif;font-size:12px;color:#1f2937;padding:24px;margin:0;}@media print{@page{margin:15mm;size:A4;}}</style></head><body>${body}</body></html>`);
   doc.close();
   setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();},500);
 }
@@ -456,28 +421,7 @@ function exportCSV(){
   const period=document.getElementById('period').value;
   const {opTotal,invTotal,finTotal,netChange,cashEnd}=getCalcData();
   const {comments,score}=analyze();
-  const rows=[
-    ['キャッシュフロー計算書'],[company],[`対象期間：${period}`],[],
-    ['Ⅰ．営業活動によるキャッシュフロー'],
-    ['','税引前当期純利益',getVal('net_income')],
-    ['','減価償却費',getVal('depreciation')],
-    ['','法人税等の支払額',-getVal('tax_paid')],
-    ['','売掛金の増減額',(getVal('ar_curr')-getVal('ar_prev'))*-1],
-    ['','棚卸資産の増減額',(getVal('inv_curr')-getVal('inv_prev'))*-1],
-    ['','買掛金の増減額',getVal('ap_curr')-getVal('ap_prev')],
-    ['','その他（営業）',getVal('other_op')],
-    ['','小計',opTotal],[],
-    ['Ⅱ．投資活動によるキャッシュフロー'],
-    ['','有形固定資産の取得',getVal('capex')],['','有形固定資産の売却',getVal('asset_sale')],
-    ['','投資有価証券の取得',getVal('inv_buy')],['','投資有価証券の売却',getVal('inv_sell')],
-    ['','その他（投資）',getVal('other_inv')],['','小計',invTotal],[],
-    ['Ⅲ．財務活動によるキャッシュフロー'],
-    ['','配当金の支払額',getVal('dividend')],['','自社株取得',getVal('treasury')],
-    ['','リース債務の返済',getVal('lease')],['','その他（財務）',getVal('other_fin')],
-    ['','小計',finTotal],[],
-    ['CF増減額合計','',netChange],['期首現金','',getVal('cash_start')],['期末現金','',cashEnd],[],
-    [`総合スコア：${score}/100`],['■経営分析コメント'],
-  ];
+  const rows=[['キャッシュフロー計算書'],[company],[`対象期間：${period}`],[],['Ⅰ．営業活動によるキャッシュフロー'],['','税引前当期純利益',getVal('net_income')],['','減価償却費',getVal('depreciation')],['','法人税等の支払額',-getVal('tax_paid')],['','売掛金の増減額',(getVal('ar_curr')-getVal('ar_prev'))*-1],['','棚卸資産の増減額',(getVal('inv_curr')-getVal('inv_prev'))*-1],['','買掛金の増減額',getVal('ap_curr')-getVal('ap_prev')],['','その他（営業）',getVal('other_op')],['','小計',opTotal],[],['Ⅱ．投資活動によるキャッシュフロー'],['','有形固定資産の取得',getVal('capex')],['','有形固定資産の売却',getVal('asset_sale')],['','投資有価証券の取得',getVal('inv_buy')],['','投資有価証券の売却',getVal('inv_sell')],['','その他（投資）',getVal('other_inv')],['','小計',invTotal],[],['Ⅲ．財務活動によるキャッシュフロー'],['','配当金の支払額',getVal('dividend')],['','自社株取得',getVal('treasury')],['','リース債務の返済',getVal('lease')],['','その他（財務）',getVal('other_fin')],['','小計',finTotal],[],['CF増減額合計','',netChange],['期首現金','',getVal('cash_start')],['期末現金','',cashEnd],[],[`総合スコア：${score}/100`],['■経営分析コメント']];
   comments.forEach(c=>rows.push([c.t,c.b]));
   const csv=rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
